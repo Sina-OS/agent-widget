@@ -1,0 +1,42 @@
+[project]
+name = "agent-widget"
+version = "0.1.0"
+description = "White-label B2B Agent-as-a-Service embeddable chat widget and AI routing engine (Sina-OS)."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Angel Merino", email = "acedeno00@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dotenv>=0.9.9",
+    "fastapi>=0.135.1",
+    "itsdangerous>=2.2.0",
+    "ollama>=0.5.4",
+    "pgvector>=0.4.2",
+    "psycopg2-binary>=2.9.12",
+    "pydantic>=2.11.9",
+    "pydantic-settings>=2.14.2",
+    "pymongo>=4.17.0",
+    "python-toon>=0.1.3",
+    "slowapi>=0.1.10",
+    "sqlalchemy>=2.0.49",
+    "uvicorn>=0.41.0",
+]
+
+[project.optional-dependencies]
+huggingface = [
+    "sentence-transformers>=5.5.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

@@ -1,0 +1,26 @@
+services:
+  agent_widget_db:
+    image: docker.io/pgvector/pgvector:pg16
+    container_name: agent_widget_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-agent_widget}
+      POSTGRES_USER: ${DB_USER:-widget_admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-widget_dev_password}
+    ports:
+      - "${DB_PORT:-5434}:5432"
+    volumes:
+      - agent_widget_pgdata:/var/lib/postgresql/data
+
+  agent_widget_mongo:
+    image: docker.io/library/mongo:7
+    container_name: agent_widget_mongo
+    restart: unless-stopped
+    ports:
+      - "27019:27017"
+    volumes:
+      - agent_widget_mongodata:/data/db
+
+volumes:
+  agent_widget_pgdata:
+  agent_widget_mongodata:

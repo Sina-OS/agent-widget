@@ -1,0 +1,21 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environments
+.venv/
+.env
+
+# Local dev DB & logs
+datos/
+logs/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
